@@ -14,14 +14,8 @@ export default defineConfig({
             compress: {
                 drop_console: true
             }
-        },
-        rollupOptions: {
-            output: {
-                manualChunks: {
-                    'vendor': ['src/components/navbar.js']
-                }
-            }
         }
+        // ❌ حذف rollupOptions بالكامل
     },
     css: {
         preprocessorOptions: {
