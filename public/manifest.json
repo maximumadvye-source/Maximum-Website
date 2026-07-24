@@ -1,0 +1,77 @@
+{
+    "name": "شاشة ماكسيمم الإعلانية 3D",
+    "short_name": "Maximum 3D",
+    "description": "متخصصون في الشاشات الإعلانية LED ثلاثية الأبعاد وحلول إعلانية رقمية متقدمة في صنعاء واليمن",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#0EA5E9",
+    "orientation": "portrait-primary",
+    "scope": "/",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "/images/screenshot-1.png",
+            "sizes": "540x720",
+            "type": "image/png",
+            "form_factor": "narrow"
+        },
+        {
+            "src": "/images/screenshot-2.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "form_factor": "wide"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "الخدمات",
+            "short_name": "الخدمات",
+            "description": "استعرض خدماتنا",
+            "url": "/#services",
+            "icons": [
+                {
+                    "src": "/images/services-icon.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "معرض الأعمال",
+            "short_name": "الأعمال",
+            "description": "شاهد أعمالنا",
+            "url": "/#portfolio",
+            "icons": [
+                {
+                    "src": "/images/portfolio-icon.png",
+                    "sizes": "96x96"
+                }
+            ]
+        },
+        {
+            "name": "اتصل بنا",
+            "short_name": "تواصل",
+            "description": "تواصل معنا الآن",
+            "url": "/#contact",
+            "icons": [
+                {
+                    "src": "/images/contact-icon.png",
+                    "sizes": "96x96"
+                }
+            ]
+        }
+    ]
+}

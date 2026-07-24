@@ -1,0 +1,27 @@
+{
+  "name": "maximum-advertising-screen-3d",
+  "version": "1.0.0",
+  "description": "شاشة ماكسيمم الإعلانية 3D - شاشات LED إعلانية احترافية في صنعاء واليمن",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "optimize": "vite build --minify"
+  },
+  "keywords": [
+    "شاشات إعلانية",
+    "LED",
+    "3D",
+    "صنعاء",
+    "اليمن",
+    "إعلانات",
+    "شاشات رقمية"
+  ],
+  "author": "Maximum Advertising Screen 3D",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^8.1.1"
+  }
+}
