@@ -1521,3 +1521,144 @@ body {
     font-size: 13px;
   }
 }
+
+/* ===== Broadcast Section ===== */
+.broadcast-section {
+  padding: 80px 0;
+  background: #0a0a0a;
+}
+
+.broadcast-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #111;
+  border-radius: 24px;
+  padding: 30px;
+  border: 1px solid #1e293b;
+}
+
+.video-container {
+  position: relative;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #1e293b;
+  min-height: 400px;
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+  object-fit: contain;
+}
+
+.video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #475569;
+  text-align: center;
+  padding: 40px;
+}
+
+.video-placeholder .placeholder-icon {
+  font-size: 72px;
+  margin-bottom: 20px;
+  opacity: 0.4;
+}
+
+.video-placeholder h3 {
+  font-size: 24px;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.video-placeholder p {
+  color: #475569;
+}
+
+.broadcast-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.broadcast-controls .btn {
+  padding: 12px 28px;
+  font-size: 16px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-danger {
+  background: #EF4444;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #DC2626;
+}
+
+.btn-warning {
+  background: #F59E0B;
+  color: #fff;
+}
+
+.btn-warning:hover {
+  background: #D97706;
+}
+
+.btn-success {
+  background: #22C55E;
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #16A34A;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.broadcast-status {
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: #1e293b;
+  border-radius: 12px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 15px;
+  border: 1px solid #334155;
+}
+
+.broadcast-status .live {
+  color: #22C55E;
+  font-weight: 700;
+}
+
+.broadcast-status .rec {
+  color: #EF4444;
+  font-weight: 700;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}

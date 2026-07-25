@@ -266,6 +266,141 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
+// ===== Screen Broadcast =====
+const video = document.getElementById('screenVideo');
+const placeholder = document.getElementById('videoPlaceholder');
+const startBtn = document.getElementById('startBroadcast');
+const stopBtn = document.getElementById('stopBroadcast');
+const recordBtn = document.getElementById('recordBroadcast');
+const downloadBtn = document.getElementById('downloadRecording');
+const statusBar = document.getElementById('broadcastStatus');
+
+let stream = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let isRecording = false;
+
+function updateStatus(text, type = 'info') {
+  const colors = {
+    info: '#94a3b8',
+    live: '#22C55E',
+    rec: '#EF4444',
+    error: '#EF4444'
+  };
+  if (statusBar) {
+    statusBar.innerHTML = text;
+    statusBar.style.color = colors[type] || '#94a3b8';
+  }
+}
+
+function stopBroadcast() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    if (video) video.srcObject = null;
+    stream = null;
+  }
+
+  if (placeholder) placeholder.style.display = 'flex';
+  if (startBtn) startBtn.classList.remove('hidden');
+  if (stopBtn) stopBtn.classList.add('hidden');
+  if (recordBtn) recordBtn.classList.add('hidden');
+  if (downloadBtn) downloadBtn.classList.add('hidden');
+
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+  }
+
+  updateStatus('⏹️ تم إيقاف البث', 'info');
+}
+
+if (startBtn) {
+  startBtn.addEventListener('click', async () => {
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: { cursor: 'always' },
+        audio: true
+      });
+
+      if (video) {
+        video.srcObject = stream;
+      }
+      if (placeholder) placeholder.style.display = 'none';
+
+      startBtn.classList.add('hidden');
+      if (stopBtn) stopBtn.classList.remove('hidden');
+      if (recordBtn) recordBtn.classList.remove('hidden');
+
+      updateStatus('🟢 <span class="live">● بث مباشر</span> — جاري مشاركة الشاشة', 'live');
+
+      stream.getVideoTracks()[0].addEventListener('ended', () => {
+        stopBroadcast();
+      });
+    } catch (err) {
+      updateStatus('❌ خطأ: ' + err.message, 'error');
+      console.error(err);
+    }
+  });
+}
+
+if (stopBtn) {
+  stopBtn.addEventListener('click', stopBroadcast);
+}
+
+if (recordBtn) {
+  recordBtn.addEventListener('click', () => {
+    if (!stream) {
+      updateStatus('⚠️ يجب بدء البث أولاً', 'error');
+      return;
+    }
+
+    if (isRecording) {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      isRecording = false;
+      recordBtn.textContent = '🔴 تسجيل';
+      updateStatus('🟢 <span class="live">● بث مباشر</span> — تم إيقاف التسجيل', 'live');
+      return;
+    }
+
+    recordedChunks = [];
+    mediaRecorder = new MediaRecorder(stream, {
+      mimeType: 'video/webm;codecs=vp9'
+    });
+
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data.size > 0) recordedChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      if (recordedChunks.length > 0) {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        if (downloadBtn) {
+          downloadBtn.dataset.url = url;
+          downloadBtn.classList.remove('hidden');
+          downloadBtn.onclick = () => {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'تسجيل-الشاشة-' + Date.now() + '.webm';
+            a.click();
+            updateStatus('💾 تم تحميل التسجيل بنجاح', 'info');
+            downloadBtn.classList.add('hidden');
+          };
+        }
+        updateStatus('💾 تم حفظ التسجيل — اضغط "تحميل"', 'info');
+      }
+      isRecording = false;
+      if (recordBtn) recordBtn.textContent = '🔴 تسجيل';
+    };
+
+    mediaRecorder.start();
+    isRecording = true;
+    if (recordBtn) recordBtn.textContent = '⏹️ إيقاف التسجيل';
+    updateStatus('🔴 <span class="rec">● جاري التسجيل</span> — اضغط "إيقاف التسجيل" للحفظ', 'rec');
+  });
+}
+
 // ========== INITIALIZATION ==========
 document.addEventListener('DOMContentLoaded', () => {
   new Navbar();

@@ -9,16 +9,13 @@ export default defineConfig({
     build: {
         outDir: 'dist',
         assetsDir: 'assets',
-        minify: 'terser',
-        terserOptions: {
-            compress: {
-                drop_console: true
-            }
-        },
+        minify: false,
         rollupOptions: {
             output: {
-                manualChunks: {
-                    'vendor': ['src/components/navbar.js']
+                manualChunks(id) {
+                    if (id.includes('src/components/navbar.js')) {
+                        return 'vendor';
+                    }
                 }
             }
         }
