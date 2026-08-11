@@ -1537,6 +1537,55 @@ body {
   border: 1px solid #1e293b;
 }
 
+.barcode-section {
+  padding: 80px 0;
+  background: #04060d;
+}
+
+.barcode-card {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 35px 30px;
+  border-radius: 28px;
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.16);
+}
+
+.barcode-preview {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 24px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.barcode-preview svg {
+  width: 100%;
+  height: 120px;
+}
+
+.barcode-text {
+  color: var(--white);
+  font-size: 1rem;
+  margin-bottom: 24px;
+  line-height: 1.8;
+}
+
+.barcode-section .btn {
+  border-color: rgba(14, 165, 233, 0.4);
+  color: var(--white);
+}
+
+.barcode-section .btn:hover {
+  background: rgba(14, 165, 233, 0.2);
+}
+
 .video-container {
   position: relative;
   background: #000;

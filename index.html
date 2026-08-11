@@ -142,6 +142,24 @@
       </div>
     </section>
 
+    <!-- Barcode Section -->
+    <section id="barcode" class="barcode-section">
+      <div class="container">
+        <h2 class="section-title">
+          🔖 باركود التواصل
+          <span class="gradient-text">امسح للتواصل السريع</span>
+        </h2>
+
+        <div class="barcode-card">
+          <div class="barcode-preview">
+            <svg id="barcodeSvg"></svg>
+          </div>
+          <p class="barcode-text">امسح هذا الباركود للوصول إلى موقعنا مباشرةً أو حفظ بيانات الاتصال.</p>
+          <button id="downloadBarcode" class="btn btn-ghost">تحميل الباركود</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Why Maximum Section -->
     <section id="why" class="why-section">
       <div class="container">
@@ -658,6 +676,7 @@
     </footer>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script type="module" src="./src/main.js"></script>
 </body>
 

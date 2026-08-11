@@ -409,6 +409,45 @@ document.addEventListener('DOMContentLoaded', () => {
   new ScrollAnimations();
   new ContactForm();
   new Portfolio();
+  initBarcode();
 
   console.log('✓ Maximum 3D Platform Loaded');
 });
+
+function initBarcode() {
+  const barcodeSvg = document.getElementById('barcodeSvg');
+  const downloadBtn = document.getElementById('downloadBarcode');
+  const barcodeValue = 'https://maximum3d.com';
+
+  if (!barcodeSvg || !window.JsBarcode) {
+    return;
+  }
+
+  JsBarcode(barcodeSvg, barcodeValue, {
+    format: 'CODE128',
+    displayValue: true,
+    fontSize: 18,
+    height: 80,
+    width: 2,
+    margin: 10,
+    background: '#fff',
+    lineColor: '#0EA5E9',
+    font: 'Cairo'
+  });
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      const serializer = new XMLSerializer();
+      const svgString = serializer.serializeToString(barcodeSvg);
+      const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'maximum-barcode.svg';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+}
